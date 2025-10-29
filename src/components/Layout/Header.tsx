@@ -30,28 +30,34 @@ const Header: React.FC<HeaderProps> = ({ currentView, onViewChange }) => {
       ];
 
   return (
-    <header className="bg-white shadow-sm border-b border-gray-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <header className="bg-white shadow-sm border-b border-neutral-200 sticky top-0 z-40">
+      <div className="section-container">
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center space-x-8">
-            <div className="flex items-center space-x-2">
-              <Calendar className="h-8 w-8 text-blue-600" />
-              <h1 className="text-xl font-bold text-gray-900">
+            <button
+              onClick={() => onViewChange('dashboard')}
+              className="flex items-center space-x-2 group"
+            >
+              <div className="bg-blue-600 p-1.5 rounded-lg group-hover:bg-blue-700 transition-colors">
+                <Calendar className="h-5 w-5 text-white" />
+              </div>
+              <h1 className="text-lg font-bold text-neutral-900 hidden sm:block">
                 Espacios Comunitarios
               </h1>
-            </div>
+            </button>
 
-            <nav className="hidden md:flex space-x-6">
+            <nav className="hidden lg:flex items-center space-x-1">
               {navigationItems.map((item) => {
                 const Icon = item.icon;
+                const isActive = currentView === item.id;
                 return (
                   <button
                     key={item.id}
                     onClick={() => onViewChange(item.id)}
-                    className={`flex items-center space-x-1 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
-                      currentView === item.id
+                    className={`flex items-center space-x-2 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                      isActive
                         ? 'text-blue-600 bg-blue-50'
-                        : 'text-gray-700 hover:text-blue-600 hover:bg-gray-50'
+                        : 'text-neutral-700 hover:text-blue-600 hover:bg-neutral-50'
                     }`}
                   >
                     <Icon className="h-4 w-4" />
@@ -62,52 +68,57 @@ const Header: React.FC<HeaderProps> = ({ currentView, onViewChange }) => {
             </nav>
           </div>
 
-          <div className="flex items-center space-x-4">
-            <div className="flex items-center space-x-2">
-              <div className={`px-2 py-1 rounded-full text-xs font-medium ${
-                user.role === 'admin' 
-                  ? 'bg-purple-100 text-purple-800' 
-                  : 'bg-green-100 text-green-800'
+          <div className="flex items-center space-x-3">
+            <div className="hidden md:flex items-center space-x-3 px-3 py-1.5 bg-neutral-50 rounded-lg">
+              <div className={`badge ${
+                user.role === 'admin'
+                  ? 'badge-primary'
+                  : 'badge-success'
               }`}>
-                {user.role === 'admin' ? 'Administrador' : 'Usuario'}
+                {user.role === 'admin' ? 'Admin' : 'Usuario'}
               </div>
-              <User className="h-5 w-5 text-gray-500" />
-              <span className="text-sm font-medium text-gray-700">
-                {user.fullName}
-              </span>
+              <div className="flex items-center space-x-2">
+                <User className="h-4 w-4 text-neutral-500" />
+                <span className="text-sm font-medium text-neutral-700">
+                  {user.fullName}
+                </span>
+              </div>
             </div>
 
             <button
               onClick={logout}
-              className="flex items-center space-x-1 px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-red-600 hover:bg-red-50 transition-colors"
+              className="btn-ghost px-3 py-2"
+              aria-label="Cerrar sesión"
             >
               <LogOut className="h-4 w-4" />
-              <span className="hidden sm:inline">Salir</span>
+              <span className="hidden sm:inline ml-2">Salir</span>
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Navigation */}
-      <div className="md:hidden border-t border-gray-200">
-        <div className="px-4 py-2 space-y-1">
-          {navigationItems.map((item) => {
-            const Icon = item.icon;
-            return (
-              <button
-                key={item.id}
-                onClick={() => onViewChange(item.id)}
-                className={`flex items-center space-x-2 w-full px-3 py-2 rounded-md text-sm font-medium transition-colors ${
-                  currentView === item.id
-                    ? 'text-blue-600 bg-blue-50'
-                    : 'text-gray-700 hover:text-blue-600 hover:bg-gray-50'
-                }`}
-              >
-                <Icon className="h-4 w-4" />
-                <span>{item.label}</span>
-              </button>
-            );
-          })}
+      <div className="lg:hidden border-t border-neutral-200 bg-neutral-50">
+        <div className="section-container py-2">
+          <div className="grid grid-cols-2 gap-2">
+            {navigationItems.map((item) => {
+              const Icon = item.icon;
+              const isActive = currentView === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => onViewChange(item.id)}
+                  className={`flex items-center justify-center space-x-2 px-3 py-2 rounded-lg text-sm font-medium transition-all ${
+                    isActive
+                      ? 'text-blue-600 bg-blue-50 shadow-sm'
+                      : 'text-neutral-700 hover:bg-neutral-100'
+                  }`}
+                >
+                  <Icon className="h-4 w-4" />
+                  <span className="truncate">{item.label}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
     </header>

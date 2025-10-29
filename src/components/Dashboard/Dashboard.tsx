@@ -94,14 +94,14 @@ const Dashboard: React.FC<DashboardProps> = ({ onViewChange }) => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="section-container py-8 animate-fadeIn">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900">
+        <h1 className="text-3xl font-bold text-neutral-900 mb-2">
           Bienvenido, {user.fullName}
         </h1>
-        <p className="text-gray-600 mt-2">
-          {user.role === 'admin' 
-            ? 'Panel de administración de espacios comunitarios' 
+        <p className="text-neutral-600">
+          {user.role === 'admin'
+            ? 'Panel de administración de espacios comunitarios'
             : 'Gestiona tus reservas de espacios comunitarios'
           }
         </p>
@@ -125,19 +125,18 @@ const Dashboard: React.FC<DashboardProps> = ({ onViewChange }) => {
         </div>
       )}
 
-      {/* Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
         {stats.map((stat, index) => {
           const Icon = stat.icon;
           return (
-            <div key={index} className="bg-white rounded-lg shadow p-6">
-              <div className="flex items-center">
-                <div className={`p-3 rounded-full ${getStatColor(stat.color)}`}>
+            <div key={index} className="card-hover p-6 transition-all duration-200 hover:scale-105">
+              <div className="flex items-center gap-4">
+                <div className={`p-3 rounded-xl ${getStatColor(stat.color)} shadow-sm`}>
                   <Icon className="h-6 w-6 text-white" />
                 </div>
-                <div className="ml-4">
-                  <p className="text-sm font-medium text-gray-600">{stat.label}</p>
-                  <p className="text-2xl font-bold text-gray-900">{stat.value}</p>
+                <div className="flex-1">
+                  <p className="text-sm font-medium text-neutral-600 mb-1">{stat.label}</p>
+                  <p className="text-2xl font-bold text-neutral-900">{stat.value}</p>
                 </div>
               </div>
             </div>
@@ -145,48 +144,53 @@ const Dashboard: React.FC<DashboardProps> = ({ onViewChange }) => {
         })}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        {/* Quick Actions */}
-        <div className="bg-white rounded-lg shadow p-6">
-          <h2 className="text-xl font-bold text-gray-900 mb-4">Acciones Rápidas</h2>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="card p-6">
+          <h2 className="text-xl font-bold text-neutral-900 mb-6">Acciones Rápidas</h2>
           <div className="space-y-3">
             <button
               onClick={() => onViewChange('spaces')}
-              className="w-full text-left p-4 rounded-lg border border-gray-200 hover:border-blue-500 hover:bg-blue-50 transition-all"
+              className="w-full text-left p-4 rounded-xl border-2 border-neutral-200 hover:border-blue-500 hover:bg-blue-50 transition-all group"
             >
               <div className="flex items-center">
-                <Calendar className="h-5 w-5 text-blue-600 mr-3" />
+                <div className="p-2 bg-blue-100 rounded-lg mr-3 group-hover:bg-blue-200 transition-colors">
+                  <Calendar className="h-5 w-5 text-blue-600" />
+                </div>
                 <div>
-                  <h3 className="font-medium text-gray-900">Ver Espacios</h3>
-                  <p className="text-sm text-gray-500">Explora los espacios disponibles</p>
+                  <h3 className="font-semibold text-neutral-900 group-hover:text-blue-600 transition-colors">Ver Espacios</h3>
+                  <p className="text-sm text-neutral-500">Explora los espacios disponibles</p>
                 </div>
               </div>
             </button>
 
             <button
               onClick={() => onViewChange('calendar')}
-              className="w-full text-left p-4 rounded-lg border border-gray-200 hover:border-sky-500 hover:bg-sky-50 transition-all"
+              className="w-full text-left p-4 rounded-xl border-2 border-neutral-200 hover:border-sky-500 hover:bg-sky-50 transition-all group"
             >
               <div className="flex items-center">
-                <Calendar className="h-5 w-5 text-sky-600 mr-3" />
+                <div className="p-2 bg-sky-100 rounded-lg mr-3 group-hover:bg-sky-200 transition-colors">
+                  <Calendar className="h-5 w-5 text-sky-600" />
+                </div>
                 <div>
-                  <h3 className="font-medium text-gray-900">Calendario de reservas</h3>
-                  <p className="text-sm text-gray-500">Visualiza disponibilidad mensual y semanal</p>
+                  <h3 className="font-semibold text-neutral-900 group-hover:text-sky-600 transition-colors">Calendario de reservas</h3>
+                  <p className="text-sm text-neutral-500">Visualiza disponibilidad mensual y semanal</p>
                 </div>
               </div>
             </button>
 
             <button
               onClick={() => onViewChange(user.role === 'admin' ? 'all-reservations' : 'my-reservations')}
-              className="w-full text-left p-4 rounded-lg border border-gray-200 hover:border-green-500 hover:bg-green-50 transition-all"
+              className="w-full text-left p-4 rounded-xl border-2 border-neutral-200 hover:border-green-500 hover:bg-green-50 transition-all group"
             >
               <div className="flex items-center">
-                <Clock className="h-5 w-5 text-green-600 mr-3" />
+                <div className="p-2 bg-green-100 rounded-lg mr-3 group-hover:bg-green-200 transition-colors">
+                  <Clock className="h-5 w-5 text-green-600" />
+                </div>
                 <div>
-                  <h3 className="font-medium text-gray-900">
+                  <h3 className="font-semibold text-neutral-900 group-hover:text-green-600 transition-colors">
                     {user.role === 'admin' ? 'Gestionar Reservas' : 'Mis Reservas'}
                   </h3>
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-neutral-500">
                     {user.role === 'admin' ? 'Ver todas las reservas del sistema' : 'Administra tus reservas'}
                   </p>
                 </div>
@@ -195,13 +199,15 @@ const Dashboard: React.FC<DashboardProps> = ({ onViewChange }) => {
 
             <button
               onClick={() => onViewChange('profile')}
-              className="w-full text-left p-4 rounded-lg border border-gray-200 hover:border-indigo-500 hover:bg-indigo-50 transition-all"
+              className="w-full text-left p-4 rounded-xl border-2 border-neutral-200 hover:border-blue-500 hover:bg-blue-50 transition-all group"
             >
               <div className="flex items-center">
-                <UserCircle className="h-5 w-5 text-indigo-600 mr-3" />
+                <div className="p-2 bg-blue-100 rounded-lg mr-3 group-hover:bg-blue-200 transition-colors">
+                  <UserCircle className="h-5 w-5 text-blue-600" />
+                </div>
                 <div>
-                  <h3 className="font-medium text-gray-900">Mi Perfil</h3>
-                  <p className="text-sm text-gray-500">Actualiza tus datos personales y de contacto</p>
+                  <h3 className="font-semibold text-neutral-900 group-hover:text-blue-600 transition-colors">Mi Perfil</h3>
+                  <p className="text-sm text-neutral-500">Actualiza tus datos personales y de contacto</p>
                 </div>
               </div>
             </button>
@@ -209,13 +215,15 @@ const Dashboard: React.FC<DashboardProps> = ({ onViewChange }) => {
             {user.role === 'admin' && (
               <button
                 onClick={() => onViewChange('admin-panel')}
-                className="w-full text-left p-4 rounded-lg border border-gray-200 hover:border-purple-500 hover:bg-purple-50 transition-all"
+                className="w-full text-left p-4 rounded-xl border-2 border-neutral-200 hover:border-orange-500 hover:bg-orange-50 transition-all group"
               >
                 <div className="flex items-center">
-                  <Users className="h-5 w-5 text-purple-600 mr-3" />
+                  <div className="p-2 bg-orange-100 rounded-lg mr-3 group-hover:bg-orange-200 transition-colors">
+                    <Users className="h-5 w-5 text-orange-600" />
+                  </div>
                   <div>
-                    <h3 className="font-medium text-gray-900">Panel Administrativo</h3>
-                    <p className="text-sm text-gray-500">Gestionar espacios y configuración</p>
+                    <h3 className="font-semibold text-neutral-900 group-hover:text-orange-600 transition-colors">Panel Administrativo</h3>
+                    <p className="text-sm text-neutral-500">Gestionar espacios y configuración</p>
                   </div>
                 </div>
               </button>
@@ -223,9 +231,8 @@ const Dashboard: React.FC<DashboardProps> = ({ onViewChange }) => {
           </div>
         </div>
 
-        {/* Recent Activity */}
-        <div className="bg-white rounded-lg shadow p-6">
-          <h2 className="text-xl font-bold text-gray-900 mb-4">
+        <div className="card p-6">
+          <h2 className="text-xl font-bold text-neutral-900 mb-6">
             {user.role === 'admin' ? 'Actividad Reciente' : 'Próximas Reservas'}
           </h2>
           

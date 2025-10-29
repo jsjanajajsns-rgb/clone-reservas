@@ -99,25 +99,37 @@ const LoginForm: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center px-4">
-      <div className="max-w-md w-full bg-white rounded-lg shadow-lg p-8">
-        <div className="text-center mb-8">
-          <Calendar className="h-12 w-12 text-blue-600 mx-auto mb-4" />
-          <h1 className="text-2xl font-bold text-gray-900">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-100 flex items-center justify-center px-4 py-12">
+      <div className="max-w-md w-full">
+        <div className="text-center mb-8 animate-fadeIn">
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-600 rounded-2xl mb-4 shadow-lg">
+            <Calendar className="h-8 w-8 text-white" />
+          </div>
+          <h1 className="text-3xl font-bold text-neutral-900 mb-2">
             Espacios Comunitarios
           </h1>
-          <p className="text-gray-600 mt-2">
+          <p className="text-neutral-600">
             Sistema de Reservas
           </p>
         </div>
 
-        <div className="flex mb-6">
+        <div className="card p-8 animate-slideUp">
+        <div className="text-center mb-6">
+          <h2 className="text-xl font-semibold text-neutral-900">
+            {isLogin ? 'Bienvenido de nuevo' : 'Crear cuenta'}
+          </h2>
+          <p className="text-sm text-neutral-600 mt-1">
+            {isLogin ? 'Ingresa tus credenciales para continuar' : 'Completa tus datos para registrarte'}
+          </p>
+        </div>
+
+        <div className="flex gap-2 p-1 mb-6 bg-neutral-100 rounded-lg">
           <button
             onClick={() => setIsLogin(true)}
-            className={`flex-1 py-2 text-sm font-medium rounded-l-md border transition-colors ${
+            className={`flex-1 py-2.5 text-sm font-medium rounded-md transition-all duration-200 ${
               isLogin
-                ? 'bg-blue-600 text-white border-blue-600'
-                : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50'
+                ? 'bg-white text-blue-600 shadow-sm'
+                : 'text-neutral-600 hover:text-neutral-900'
             }`}
           >
             <User className="h-4 w-4 inline mr-2" />
@@ -125,10 +137,10 @@ const LoginForm: React.FC = () => {
           </button>
           <button
             onClick={() => setIsLogin(false)}
-            className={`flex-1 py-2 text-sm font-medium rounded-r-md border-t border-r border-b transition-colors ${
+            className={`flex-1 py-2.5 text-sm font-medium rounded-md transition-all duration-200 ${
               !isLogin
-                ? 'bg-blue-600 text-white border-blue-600'
-                : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50'
+                ? 'bg-white text-blue-600 shadow-sm'
+                : 'text-neutral-600 hover:text-neutral-900'
             }`}
           >
             <UserPlus className="h-4 w-4 inline mr-2" />
@@ -137,8 +149,11 @@ const LoginForm: React.FC = () => {
         </div>
 
         {error && (
-          <div className="mb-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded">
-            {error}
+          <div className="mb-4 p-4 bg-red-50 border border-red-200 text-red-700 rounded-lg flex items-start gap-3 animate-slideUp">
+            <div className="flex-shrink-0 w-5 h-5 bg-red-100 rounded-full flex items-center justify-center">
+              <span className="text-xs font-bold text-red-600">×</span>
+            </div>
+            <p className="text-sm flex-1">{error}</p>
           </div>
         )}
 
@@ -154,7 +169,7 @@ const LoginForm: React.FC = () => {
                 onChange={(e) =>
                   setLoginData({ ...loginData, identificationNumber: e.target.value })
                 }
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="input"
                 placeholder="Ingrese su número de identificación"
                 required
               />
@@ -169,7 +184,7 @@ const LoginForm: React.FC = () => {
                   type={showPassword ? 'text' : 'password'}
                   value={loginData.password}
                   onChange={(e) => setLoginData({ ...loginData, password: e.target.value })}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="input"
                   placeholder="Ingrese su contraseña"
                   required
                 />
@@ -186,7 +201,7 @@ const LoginForm: React.FC = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 disabled:opacity-50 transition-colors"
+              className="btn-primary w-full py-2.5"
             >
               {loading ? 'Ingresando...' : 'Iniciar Sesión'}
             </button>
@@ -202,7 +217,7 @@ const LoginForm: React.FC = () => {
                 type="text"
                 value={registerData.fullName}
                 onChange={(e) => setRegisterData({ ...registerData, fullName: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="input"
                 placeholder="Ej: Juan Pérez"
                 autoComplete="name"
                 required
@@ -217,7 +232,7 @@ const LoginForm: React.FC = () => {
                 type="email"
                 value={registerData.email}
                 onChange={(e) => setRegisterData({ ...registerData, email: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="input"
                 placeholder="correo@ejemplo.com"
                 autoComplete="email"
                 required
@@ -237,7 +252,7 @@ const LoginForm: React.FC = () => {
                 onChange={(e) =>
                   setRegisterData({ ...registerData, identificationNumber: e.target.value })
                 }
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="input"
                 placeholder="1234567890"
                 inputMode="numeric"
                 autoComplete="off"
@@ -253,7 +268,7 @@ const LoginForm: React.FC = () => {
                 type="tel"
                 value={registerData.phone}
                 onChange={(e) => setRegisterData({ ...registerData, phone: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="input"
                 placeholder="+57 300 123 4567"
                 autoComplete="tel"
                 required
@@ -269,7 +284,7 @@ const LoginForm: React.FC = () => {
                   type={showPassword ? 'text' : 'password'}
                   value={registerData.password}
                   onChange={(e) => setRegisterData({ ...registerData, password: e.target.value })}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="input"
                   placeholder="Mínimo 6 caracteres"
                   required
                   minLength={6}
@@ -287,12 +302,13 @@ const LoginForm: React.FC = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 disabled:opacity-50 transition-colors"
+              className="btn-primary w-full py-2.5"
             >
               {loading ? 'Registrando...' : 'Crear Cuenta'}
             </button>
           </form>
         )}
+        </div>
       </div>
     </div>
   );

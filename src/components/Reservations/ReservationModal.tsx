@@ -287,60 +287,64 @@ const ReservationModal: React.FC<ReservationModalProps> = ({ spaceId, onClose, i
   }
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-      <div className="bg-white rounded-lg max-w-lg w-full max-h-screen overflow-y-auto">
-        <div className="flex justify-between items-center p-6 border-b">
+    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fadeIn">
+      <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden shadow-2xl animate-scaleIn">
+        <div className="flex justify-between items-center p-6 border-b border-neutral-200 bg-gradient-to-r from-blue-50 to-white">
           <div>
-            <h2 className="text-xl font-bold text-gray-900">
+            <h2 className="text-2xl font-bold text-neutral-900">
               Reservar {space.name}
             </h2>
-            <p className="text-sm text-gray-600 mt-1">
+            <p className="text-sm text-neutral-600 mt-1 flex items-center gap-2">
+              <Clock className="h-4 w-4" />
               Horario: {space.operatingHours.start} - {space.operatingHours.end}
             </p>
           </div>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-gray-100 rounded-full transition-colors"
+            className="p-2 hover:bg-neutral-100 rounded-lg transition-colors"
+            aria-label="Cerrar"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+        <div className="overflow-y-auto max-h-[calc(90vh-80px)] scrollbar-thin">"
+
+        <form onSubmit={handleSubmit} className="p-6 space-y-6">
           {error && (
-            <div className="p-3 bg-red-100 border border-red-400 text-red-700 rounded">
+            <div className="p-4 bg-red-50 border border-red-200 text-red-700 rounded-lg animate-slideUp">
               {error}
             </div>
           )}
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              <Calendar className="h-4 w-4 inline mr-1" />
-              Fecha *
+            <label className="block text-sm font-semibold text-neutral-900 mb-2 flex items-center gap-2">
+              <Calendar className="h-4 w-4 text-blue-600" />
+              Fecha
             </label>
             <input
               type="date"
               value={formData.date}
               onChange={(e) => setFormData({ ...formData, date: e.target.value })}
               min={getTodayLocalISO()}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="input"
               required
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                <Clock className="h-4 w-4 inline mr-1" />
-                Hora de Inicio *
+              <label className="block text-sm font-semibold text-neutral-900 mb-2 flex items-center gap-2">
+                <Clock className="h-4 w-4 text-green-600" />
+                Hora de Inicio
               </label>
               <select
                 value={formData.startTime}
                 onChange={(e) => setFormData({ ...formData, startTime: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="input"
                 required
               >
-                <option value="">Seleccionar</option>
+                <option value="">Seleccionar hora</option>
                 {timeOptions.slice(0, -1).map(time => (
                   <option key={time} value={time}>{time}</option>
                 ))}
@@ -348,17 +352,17 @@ const ReservationModal: React.FC<ReservationModalProps> = ({ spaceId, onClose, i
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                <Clock className="h-4 w-4 inline mr-1" />
-                Hora de Fin *
+              <label className="block text-sm font-semibold text-neutral-900 mb-2 flex items-center gap-2">
+                <Clock className="h-4 w-4 text-orange-600" />
+                Hora de Fin
               </label>
               <select
                 value={formData.endTime}
                 onChange={(e) => setFormData({ ...formData, endTime: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="input"
                 required
               >
-                <option value="">Seleccionar</option>
+                <option value="">Seleccionar hora</option>
                 {timeOptions.slice(1).map(time => (
                   <option key={time} value={time}>{time}</option>
                 ))}
@@ -367,15 +371,15 @@ const ReservationModal: React.FC<ReservationModalProps> = ({ spaceId, onClose, i
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              <User className="h-4 w-4 inline mr-1" />
-              Nombre del Evento *
+            <label className="block text-sm font-semibold text-neutral-900 mb-2 flex items-center gap-2">
+              <User className="h-4 w-4 text-blue-600" />
+              Nombre del Evento
             </label>
             <input
               type="text"
               value={formData.event}
               onChange={(e) => setFormData({ ...formData, event: e.target.value })}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="input"
               placeholder="Ej: Reunión familiar, Práctica de fútbol, etc."
               required
             />
@@ -428,24 +432,25 @@ const ReservationModal: React.FC<ReservationModalProps> = ({ spaceId, onClose, i
             </div>
           )}
 
-          <div className="flex justify-end space-x-4 pt-4 border-t">
+          <div className="flex justify-end gap-3 pt-6 border-t border-neutral-200">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50 transition-colors"
+              className="btn-secondary px-6 py-2.5"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={loading}
-              className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:opacity-50 transition-colors flex items-center space-x-2"
+              className="btn-primary px-6 py-2.5 gap-2"
             >
               <Save className="h-4 w-4" />
               <span>{loading ? 'Reservando...' : 'Confirmar Reserva'}</span>
             </button>
           </div>
         </form>
+        </div>
       </div>
     </div>
   );
